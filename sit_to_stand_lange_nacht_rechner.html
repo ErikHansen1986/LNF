@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sit-to-Stand – Lange Nacht der Forschung</title>
+  <style>
+    :root{
+      --bg:#f5faf6;
+      --card:#ffffff;
+      --ink:#173321;
+      --muted:#5f6f65;
+      --line:#d8e5dc;
+      --green:#2f6b45;
+      --green-2:#4d8b63;
+      --soft:#edf6f0;
+      --accent:#f3a63b;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial,Helvetica,sans-serif;
+      background:linear-gradient(180deg,#f7fbf8 0%, #edf5ef 100%);
+      color:var(--ink);
+    }
+
+    .wrap{
+      max-width:980px;
+      margin:0 auto;
+      padding:24px 18px 36px;
+    }
+
+    .box{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:22px;
+      box-shadow:0 12px 26px rgba(20,50,30,.06);
+      padding:22px;
+      margin-bottom:18px;
+    }
+
+    .chip{
+      display:inline-block;
+      padding:7px 12px;
+      border-radius:999px;
+      background:var(--soft);
+      border:1px solid #cfe1d5;
+      color:var(--green);
+      font-size:13px;
+      font-weight:700;
+      margin-bottom:10px;
+    }
+
+    h1{
+      margin:0 0 8px 0;
+      font-size:clamp(28px,4vw,40px);
+      line-height:1.05;
+      color:var(--green);
+    }
+
+    h2{
+      margin:0 0 14px 0;
+      font-size:24px;
+      color:var(--green);
+    }
+
+    p.lead{
+      margin:0;
+      color:var(--muted);
+      line-height:1.5;
+      max-width:820px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:16px;
+      align-items:start;
+    }
+
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap:7px;
+    }
+
+    label{
+      font-size:14px;
+      font-weight:700;
+    }
+
+    input, select{
+      width:100%;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:13px 14px;
+      font-size:16px;
+      background:#fff;
+      color:var(--ink);
+    }
+
+    input:focus, select:focus{
+      outline:none;
+      border-color:var(--green-2);
+      box-shadow:0 0 0 3px rgba(77,139,99,.14);
+    }
+
+    .hint{
+      font-size:12.5px;
+      color:var(--muted);
+      line-height:1.4;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:18px;
+    }
+
+    button{
+      border:none;
+      border-radius:12px;
+      padding:12px 16px;
+      min-height:46px;
+      font-size:15px;
+      font-weight:700;
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .primary{
+      background:var(--green);
+      color:#fff;
+    }
+
+    .secondary{
+      background:#eff5f1;
+      color:var(--ink);
+      border:1px solid var(--line);
+    }
+
+    .result-card{
+      border:1px solid var(--line);
+      border-radius:18px;
+      overflow:hidden;
+      background:#fff;
+    }
+
+    .result-top{
+      background:linear-gradient(180deg,#f3f8f4 0%, #edf5ef 100%);
+      border-bottom:1px solid var(--line);
+      padding:16px 18px 14px;
+    }
+
+    .result-title{
+      margin:0;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      font-size:1.15rem;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      padding:6px 11px;
+      border-radius:999px;
+      font-size:.92rem;
+      font-weight:700;
+      border:1px solid #cfe1d5;
+      background:var(--soft);
+      color:var(--green);
+    }
+
+    .result-body{
+      padding:18px;
+    }
+
+    .facts{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:10px;
+      margin-bottom:16px;
+    }
+
+    .fact{
+      border:1px solid var(--line);
+      border-radius:12px;
+      background:#fbfdfb;
+      padding:10px 12px;
+    }
+
+    .fact .k{
+      display:block;
+      font-size:12.5px;
+      color:var(--muted);
+      margin-bottom:4px;
+    }
+
+    .fact .v{
+      display:block;
+      font-weight:700;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:8px;
+      table-layout:fixed;
+    }
+
+    th, td{
+      border:1px solid var(--line);
+      padding:10px 11px;
+      text-align:left;
+      vertical-align:top;
+      word-break:break-word;
+    }
+
+    th{
+      background:#f2f7f3;
+    }
+
+    .note{
+      margin-top:14px;
+      color:var(--muted);
+      line-height:1.45;
+      font-size:.93rem;
+    }
+
+    .warn{
+      padding:14px 16px;
+      border-radius:14px;
+      border:1px solid #f1d39f;
+      background:#fff8ec;
+      color:#724b08;
+      line-height:1.45;
+    }
+
+    @media (max-width:860px){
+      .grid, .facts{grid-template-columns:1fr}
+    }
+
+    @media (max-width:720px){
+      .actions{flex-direction:column}
+      button{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="box">
+      <div class="chip">Lange Nacht der Forschung</div>
+      <h1>Sit-to-Stand</h1>
+      <p class="lead">
+        Gib dein biologisches Geschlecht, dein Lebensalter und dein Ergebnis ein. Danach erhältst du eine Einordnung
+        deines Wertes und siehst die passenden Referenzbereiche.
+      </p>
+    </section>
+
+    <section class="box">
+      <h2>Eingabe</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="sex">Biologisches Geschlecht</label>
+          <select id="sex">
+            <option value="">Bitte wählen</option>
+            <option value="weiblich">weiblich</option>
+            <option value="männlich">männlich</option>
+          </select>
+          <div class="hint">Auswahl der passenden Referenzgruppe</div>
+        </div>
+
+        <div class="field">
+          <label for="age">Lebensalter</label>
+          <input id="age" type="number" min="5" max="79" step="1" />
+          <div class="hint">Aktuell abgedeckt: 5 bis 79 Jahre</div>
+        </div>
+
+        <div class="field">
+          <label for="reps">Erreichter Wert</label>
+          <input id="reps" type="number" min="0" step="1" />
+          <div class="hint">Anzahl der Wiederholungen in 1 Minute</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="primary" onclick="berechnen()">Ergebnis anzeigen</button>
+        <button class="secondary" type="button" onclick="zuruecksetzen()">Zurücksetzen</button>
+      </div>
+    </section>
+
+    <section class="box">
+      <h2>Ergebnis</h2>
+      <div id="ausgabe"></div>
+    </section>
+  </div>
+
+  <script>
+    const daten = {
+      "weiblich": [
+        {min: 5, max: 7, gruppe: "5–7 Jahre", quelle: "Haile et al. (2021)", schwellen: {sehrSchwach: 39, schwachBis: 51, normBis: 62, gutBis: 71}},
+        {min: 8, max: 10, gruppe: "8–10 Jahre", quelle: "Haile et al. (2021)", schwellen: {sehrSchwach: 41, schwachBis: 57, normBis: 67, gutBis: 76}},
+        {min: 11, max: 13, gruppe: "11–13 Jahre", quelle: "Haile et al. (2021)", schwellen: {sehrSchwach: 44, schwachBis: 52, normBis: 66, gutBis: 79}},
+        {min: 14, max: 16, gruppe: "14–16 Jahre", quelle: "Haile et al. (2021)", schwellen: {sehrSchwach: 35, schwachBis: 41, normBis: 59, gutBis: 75}},
+        {min: 20, max: 24, gruppe: "20–24 Jahre", quelle: "Strassmann et al. (2013)", schwellen: {sehrSchwach: 31, schwachBis: 38, normBis: 54, gutBis: 69}},
+        {min: 25, max: 29, gruppe: "25–29 Jahre", quelle: "Strassmann et al. (2013)", schwellen: {sehrSchwach: 30, schwachBis: 39, normBis: 53, gutBis: 67}},
+        {min: 30, max: 34, gruppe: "30–34 Jahre", quelle: "Strassmann et al. (2013)", schwellen: {sehrSchwach: 27, schwachBis: 36, normBis: 50, gutBis: 67}},
+        {min: 35, max: 39, gruppe: "35–39 Jahre", quelle: "Strassmann et al. (2013)", schwellen: {sehrSchwach: 25, schwachBis: 36, normBis: 49, gutBis: 62}},
+        {min: 40, max: 44, gruppe: "40–44 Jahre", quelle: "Strassmann et al. (2013)", schwellen: {sehrSchwach: 26, schwachBis: 34, normBis: 47, gutBis: 64}},
+        {min: 45, max: 49, gruppe: "45–49 Jahre", quelle: "Strassmann et al. (2013)", schwellen: {sehrSchwach: 25, schwachBis: 34, normBis: 49, gutBis: 62}},
+        {min: 50, max: 54, gruppe: "50–54 Jahre", quelle: "Strassmann et al. (2013)", schwellen: {sehrSchwach: 23, schwachBis: 32, normBis: 46, gutBis: 59}},
+        {min: 55, max: 59, gruppe: "55–59 Jahre", quelle: "Strassmann et al. (2013)", schwellen: {sehrSchwach: 21, schwachBis: 29, normBis: 42, gutBis: 60}},
+        {min: 60, max: 64, gruppe: "60–64 Jahre", quelle: "Strassmann et al. (2013)", schwellen: {sehrSchwach: 20, schwachBis: 27, normBis: 39, gutBis: 54}},
+        {min: 65, max: 69, gruppe: "65–69 Jahre", quelle: "Strassmann et al. (2013)", schwellen: {sehrSchwach: 19, schwachBis: 26, normBis: 39, gutBis: 52}},
+        {min: 70, max: 74, gruppe: "70–74 Jahre", quelle: "Strassmann et al. (2013)", schwellen: {sehrSchwach: 17, schwachBis: 24, normBis: 35, gutBis: 50}},
+        {min: 75, max: 79, gruppe: "75–79 Jahre", quelle: "Strassmann et al. (2013)", schwellen: {sehrSchwach: 13, schwachBis: 21, normBis: 29, gutBis: 42}}
+      ],
+      "männlich": [
+        {min: 5, max: 7, gruppe: "5–7 Jahre", quelle: "Haile et al. (2021)", schwellen: {sehrSchwach: 42, schwachBis: 51, normBis: 67, gutBis: 78}},
+        {min: 8, max: 10, gruppe: "8–10 Jahre", quelle: "Haile et al. (2021)", schwellen: {sehrSchwach: 41, schwachBis: 54, normBis: 65, gutBis: 76}},
+        {min: 11, max: 13, gruppe: "11–13 Jahre", quelle: "Haile et al. (2021)", schwellen: {sehrSchwach: 43, schwachBis: 56, normBis: 65, gutBis: 74}},
+        {min: 14, max: 16, gruppe: "14–16 Jahre", quelle: "Haile et al. (2021)", schwellen: {sehrSchwach: 38, schwachBis: 48, normBis: 59, gutBis: 71}},
+        {min: 20, max: 24, gruppe: "20–24 Jahre", quelle: "Strassmann et al. (2013)", schwellen: {sehrSchwach: 27, schwachBis: 40, normBis: 56, gutBis: 71}},
+        {min: 25, max: 29, gruppe: "25–29 Jahre", quelle: "Strassmann et al. (2013)", schwellen: {sehrSchwach: 29, schwachBis: 39, normBis: 55, gutBis: 73}},
+        {min: 30, max: 34, gruppe: "30–34 Jahre", quelle: "Strassmann et al. (2013)", schwellen: {sehrSchwach: 28, schwachBis: 39, normBis: 55, gutBis: 71}},
+        {min: 35, max: 39, gruppe: "35–39 Jahre", quelle: "Strassmann et al. (2013)", schwellen: {sehrSchwach: 27, schwachBis: 37, normBis: 57, gutBis: 71}},
+        {min: 40, max: 44, gruppe: "40–44 Jahre", quelle: "Strassmann et al. (2013)", schwellen: {sehrSchwach: 25, schwachBis: 36, normBis: 52, gutBis: 68}},
+        {min: 45, max: 49, gruppe: "45–49 Jahre", quelle: "Strassmann et al. (2013)", schwellen: {sehrSchwach: 25, schwachBis: 34, normBis: 51, gutBis: 69}},
+        {min: 50, max: 54, gruppe: "50–54 Jahre", quelle: "Strassmann et al. (2013)", schwellen: {sehrSchwach: 24, schwachBis: 34, normBis: 52, gutBis: 66}},
+        {min: 55, max: 59, gruppe: "55–59 Jahre", quelle: "Strassmann et al. (2013)", schwellen: {sehrSchwach: 22, schwachBis: 32, normBis: 47, gutBis: 62}},
+        {min: 60, max: 64, gruppe: "60–64 Jahre", quelle: "Strassmann et al. (2013)", schwellen: {sehrSchwach: 20, schwachBis: 30, normBis: 45, gutBis: 62}},
+        {min: 65, max: 69, gruppe: "65–69 Jahre", quelle: "Strassmann et al. (2013)", schwellen: {sehrSchwach: 20, schwachBis: 28, normBis: 43, gutBis: 59}},
+        {min: 70, max: 74, gruppe: "70–74 Jahre", quelle: "Strassmann et al. (2013)", schwellen: {sehrSchwach: 19, schwachBis: 26, normBis: 39, gutBis: 58}},
+        {min: 75, max: 79, gruppe: "75–79 Jahre", quelle: "Strassmann et al. (2013)", schwellen: {sehrSchwach: 16, schwachBis: 24, normBis: 36, gutBis: 55}}
+      ]
+    };
+
+    function findeDatensatz(sex, age) {
+      const liste = daten[sex] || [];
+      return liste.find(e => age >= e.min && age <= e.max) || null;
+    }
+
+    function bewerte(reps, s) {
+      if (reps < s.sehrSchwach) return "sehr schwach";
+      if (reps <= s.schwachBis) return "schwach";
+      if (reps <= s.normBis) return "Normbereich";
+      if (reps <= s.gutBis) return "gut";
+      return "sehr gut";
+    }
+
+    function warnung(text){
+      return `<div class="warn">${text}</div>`;
+    }
+
+    function berechnen() {
+      const sex = document.getElementById("sex").value;
+      const age = Number(document.getElementById("age").value);
+      const reps = Number(document.getElementById("reps").value);
+      const ausgabe = document.getElementById("ausgabe");
+
+      if (!sex || !Number.isFinite(age) || !Number.isFinite(reps)) {
+        ausgabe.innerHTML = warnung("Bitte biologisches Geschlecht, Lebensalter und Ergebnis eingeben.");
+        return;
+      }
+
+      if (age >= 17 && age <= 19) {
+        const unten = sex === "weiblich"
+          ? { gruppe: "14–16 Jahre", quelle: "Haile et al. (2021)", s: { sehrSchwach: 35, schwachBis: 41, normBis: 59, gutBis: 75 } }
+          : { gruppe: "14–16 Jahre", quelle: "Haile et al. (2021)", s: { sehrSchwach: 38, schwachBis: 48, normBis: 59, gutBis: 71 } };
+
+        const oben = sex === "weiblich"
+          ? { gruppe: "20–24 Jahre", quelle: "Strassmann et al. (2013)", s: { sehrSchwach: 31, schwachBis: 38, normBis: 54, gutBis: 69 } }
+          : { gruppe: "20–24 Jahre", quelle: "Strassmann et al. (2013)", s: { sehrSchwach: 27, schwachBis: 40, normBis: 56, gutBis: 71 } };
+
+        ausgabe.innerHTML = `
+          <div class="result-card">
+            <div class="result-top">
+              <h3 class="result-title">
+                Orientierung für 17–19 Jahre
+                <span class="badge">keine feste Einordnung</span>
+              </h3>
+            </div>
+            <div class="result-body">
+              <div class="facts">
+                <div class="fact"><span class="k">Biologisches Geschlecht</span><span class="v">${sex}</span></div>
+                <div class="fact"><span class="k">Lebensalter</span><span class="v">${age} Jahre</span></div>
+                <div class="fact"><span class="k">Dein Ergebnis</span><span class="v">${reps} Wiederholungen</span></div>
+              </div>
+
+              <div class="note">
+                Für 17- bis 19-Jährige stehen derzeit keine direkt passenden Referenzwerte zur Verfügung.
+                Daher werden zur Orientierung die nächstliegenden Referenzgruppen darunter und darüber angezeigt.
+              </div>
+
+              <table>
+                <thead>
+                  <tr>
+                    <th>Vergleichsgruppe</th>
+                    <th>Sehr schwach</th>
+                    <th>Schwach</th>
+                    <th>Normbereich</th>
+                    <th>Gut</th>
+                    <th>Sehr gut</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>${unten.gruppe}</td>
+                    <td>&lt; ${unten.s.sehrSchwach}</td>
+                    <td>${unten.s.sehrSchwach}–${unten.s.schwachBis}</td>
+                    <td>${unten.s.schwachBis + 1}–${unten.s.normBis}</td>
+                    <td>${unten.s.normBis + 1}–${unten.s.gutBis}</td>
+                    <td>≥ ${unten.s.gutBis + 1}</td>
+                  </tr>
+                  <tr>
+                    <td>${oben.gruppe}</td>
+                    <td>&lt; ${oben.s.sehrSchwach}</td>
+                    <td>${oben.s.sehrSchwach}–${oben.s.schwachBis}</td>
+                    <td>${oben.s.schwachBis + 1}–${oben.s.normBis}</td>
+                    <td>${oben.s.normBis + 1}–${oben.s.gutBis}</td>
+                    <td>≥ ${oben.s.gutBis + 1}</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="note">
+                Unter 17 Jahren sollte die Sitzhöhe so angepasst werden, dass Knie und Hüfte ungefähr im rechten Winkel stehen.
+                Ab 20 Jahren wird ein Standardstuhl mit 46 cm Sitzhöhe verwendet.
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const ds = findeDatensatz(sex, age);
+      if (!ds) {
+        ausgabe.innerHTML = warnung("Für dieses Alter sind in dieser Version aktuell keine Referenzwerte hinterlegt.");
+        return;
+      }
+
+      const kategorie = bewerte(reps, ds.schwellen);
+
+      ausgabe.innerHTML = `
+        <div class="result-card">
+          <div class="result-top">
+            <h3 class="result-title">
+              Deine Einordnung
+              <span class="badge">${kategorie}</span>
+            </h3>
+          </div>
+          <div class="result-body">
+            <div class="facts">
+              <div class="fact"><span class="k">Biologisches Geschlecht</span><span class="v">${sex}</span></div>
+              <div class="fact"><span class="k">Lebensalter</span><span class="v">${age} Jahre</span></div>
+              <div class="fact"><span class="k">Dein Ergebnis</span><span class="v">${reps} Wiederholungen</span></div>
+            </div>
+
+            <div class="note">
+              Referenzgruppe: <strong>${ds.gruppe}</strong> · Quelle: <strong>${ds.quelle}</strong>
+            </div>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>Bereich</th>
+                  <th>Wiederholungen</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Sehr schwach</td><td>&lt; ${ds.schwellen.sehrSchwach}</td></tr>
+                <tr><td>Schwach</td><td>${ds.schwellen.sehrSchwach}–${ds.schwellen.schwachBis}</td></tr>
+                <tr><td>Normbereich</td><td>${ds.schwellen.schwachBis + 1}–${ds.schwellen.normBis}</td></tr>
+                <tr><td>Gut</td><td>${ds.schwellen.normBis + 1}–${ds.schwellen.gutBis}</td></tr>
+                <tr><td>Sehr gut</td><td>≥ ${ds.schwellen.gutBis + 1}</td></tr>
+              </tbody>
+            </table>
+
+            <div class="note">
+              ${age < 17
+                ? "Hinweis zur Durchführung: Unter 17 Jahren sollte die Sitzhöhe so angepasst werden, dass Knie und Hüfte ungefähr im rechten Winkel stehen."
+                : "Hinweis zur Durchführung: Ab 20 Jahren wird ein Standardstuhl mit 46 cm Sitzhöhe verwendet."}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function zuruecksetzen() {
+      document.getElementById("sex").value = "";
+      document.getElementById("age").value = "";
+      document.getElementById("reps").value = "";
+      document.getElementById("ausgabe").innerHTML = "";
+    }
+  </script>
+</body>
+</html>
